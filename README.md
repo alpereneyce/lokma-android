@@ -2,7 +2,7 @@
 
 Android için Türkçe, çevrimdışı kalori ve öğün günlüğü. Gıdayı seçip kaç gram yediğinizi yazdığınızda Lokma kaloriyi, karbonhidratı, proteini ve yağı hesaplar.
 
-**[Android APK dosyasını indir](../../raw/HEAD/Lokma.apk)** · [Web sürümünün kaynak kodu](Lokma.html)
+**[Android APK dosyasını indir](https://github.com/alpereneyce/lokma-android/raw/refs/heads/main/Lokma.apk)** · [Web sürümünün kaynak kodu](Lokma.html)
 
 <img src="screen.png" width="320" alt="Lokma ana ekranında haftalık takvim, kalan kalori sayacı, öğünler ve su takibi">
 
