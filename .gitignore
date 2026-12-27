@@ -1,0 +1,17 @@
+/.codex-attachments/
+/android-*/
+/jdk*/
+/package/
+/classes/
+*.zip
+*.jar
+*.dex
+*.apk
+!Lokma.apk
+*.idsig
+*.tgz
+*.p12
+*.jks
+*.keystore
+.env*
+/test.cjs
