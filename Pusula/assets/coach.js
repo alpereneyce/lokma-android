@@ -23,7 +23,7 @@ return `<section class=grow><b>${i?'YKS · TYT':'MSÜ'}</b><br><strong>${n>0?n+'
 let school=0
 function home(){
 let a=db.tests.filter(x=>!x.i).slice(0,3),v=a.length?a.reduce((n,x)=>n+total(x.a),0)/a.length:0,g=db.goals[school],pct=Math.max(0,Math.min(100,v/g*100)),w=weak()
-return `<div class=row>${db.dates.map(countdown).join('')}</div><section style="text-align:center;background:linear-gradient(155deg,#1b3743,#13202f)"><select aria-label="Okul" onchange="school=+this.value;show(0)">${schools.map((s,i)=>'<option value='+i+(i==school?' selected':'')+'>'+(i+1)+'. '+s+'</option>').join('')}</select>
+return `<div class=row>${db.dates.map(countdown).join('')}</div><section style="text-align:center;background:linear-gradient(155deg,#1b3743,#13202f)"><div style="font-weight:700;margin-bottom:10px">${schools[school]}</div><select aria-label="Okul" onchange="school=+this.value;show(0)">${schools.map((s,i)=>'<option value='+i+(i==school?' selected':'')+'>'+(i+1)+'. tercih · '+(i?'Kara Astsubay MYO':'Kara Harp Okulu')+'</option>').join('')}</select>
 <svg viewBox="0 0 300 157" width="100%"><g fill="none" stroke-width="17" stroke-linecap="round"><path d="M25 140a125 125 0 0 1 250 0" stroke="#304858"/><path d="M25 140a125 125 0 0 1 250 0" stroke="#69e6c4" stroke-dasharray="${pct*3.927} 500" opacity="${pct?1:0}"/></g><g text-anchor="middle" fill="white"><text x="150" y="106" font-size="43" font-weight="700">${fmt(+v.toFixed(2))}</text><text x="150" y="134" fill="#aac0ce">/ ${g} net</text></g></svg>
 <b>${!a.length?'İlk MSÜ denemeni ekle':v>=g?'Hedefe ulaştın!':fmt(+(g-v).toFixed(2))+' net kaldı'}</b><p>${a.length?'Son '+a.length+' MSÜ denemesi ortalaması':'Kişisel MSÜ hedefi'}</p><button class=go onclick="show(${a.length?1:2})">${a.length?'Günlük programa git':'Deneme gir'} →</button></section>
 <section><b>Koçun önerisi</b><p>${w<0?'Bugün dört dersten de soru çöz. Yanlışlarını işaretle ve gün sonunda yeniden dene.':subjects[w]+' net oranın en düşük. Yeni günlük planlarda bu derse ek soru ayırdım. Önce son denemendeki yanlışları tekrar çöz.'}</p></section>${types.map((t,i)=>{let l=db.tests.filter(x=>x.i==i).slice(0,5).reverse();return l.length?'<p>'+t+' · Son netler　<b>'+l.map(x=>fmt(total(x.a))).join(' → ')+'</b></p>':''}).join('')}`}
@@ -31,3 +31,4 @@ function settings(){return '<h2>Hedeflerim</h2><section><form onsubmit="settings
 function settingsSave(e){e.preventDefault();let v=Object.fromEntries(new FormData(e.target));Object.assign(db,{goals:[+v.g0,+v.g1],dates:[v.k0,v.k1],count:+v.q});save();show(0)}
 const views=[['Özet',home],['Program',today],['Deneme',tests],['Hedefler',settings]]
 show(0)
+
